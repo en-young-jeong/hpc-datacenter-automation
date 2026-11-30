@@ -64,7 +64,7 @@ The automation is sequentially modularized into 5 discrete operational phases:
     10.1.11.1         10.1.12.1              10.1.21.1       10.1.22.1
 
                [ Leaf-1 ]                             [ Leaf-2 ]
-               [AS 65200]                             [AS 65200]
+               [AS 65201]                             [AS 65202]
               Lo0: 2.2.2.1                           Lo0: 2.2.2.2
         Gi0/1           Gi0/2                  Gi0/1            Gi0/2
      10.1.11.2         10.1.21.2              10.1.12.2       10.1.22.2
