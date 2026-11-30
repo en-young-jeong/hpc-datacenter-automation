@@ -19,7 +19,7 @@ def deploy_overlay(hostname, device_info, global_vars, template_source):
     rendered_config = j2_template.render(
     asn = device_info["asn"],
     bgp_peers = device_info["bgp_peers"],
-    anycast_mac = global_vars["anycast_mac"]
+    vlans = device_info["vlans"]
     )
 
     config_commands = [
