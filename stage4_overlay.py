@@ -57,14 +57,15 @@ def main():
     threads = []
 
     # Parallel Configuarion Push
-    if "leafs" in inventory["all"]:
-        for hostname, device_info in inventory["all"]["leafs"].items():
-            t = threading.Thread(
-                target = deploy_overlay,
-                args = (hostname, device_info, global_vars, template_source)
-            )
-            threads.append(t)
-            t.start()
+    for group in ["spines", "leafs"]:
+        if group in inventory["all"]:
+            for hostname, device_info in inventory["all"][group].items():
+                t = threading.Thread(
+                    target = deploy_underlay,
+                    args = (hostname, device_info, global_vars, template_source)
+                )
+                threads.append(t)
+                t.start()
 
     for t in threads:
         t.join()
