@@ -9,9 +9,7 @@ def load_inventory():
         return yaml.safe_load(f)
 
 def load_template():
-    template = "templates/"
-    template += input("Enter the template file name: ")
-    with open(template, "r") as f:
+    with open("templates/vxlan_evpn_template.j2", "r") as f:
         return f.read()
 
 def deploy_overlay(hostname, device_info, global_vars, template_source):
