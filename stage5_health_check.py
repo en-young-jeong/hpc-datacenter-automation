@@ -4,12 +4,10 @@ import datetime
 import os
 from netmiko import ConnectHandler
 
-
 def load_inventory():
     path = input("Enter the device file name: ")
     with open(path, "r") as f:
         return yaml.safe_load(f)
-
 
 def parse_bgp_summary(bgp_output):
     failed_peers = []
