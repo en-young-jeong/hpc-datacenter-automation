@@ -22,8 +22,15 @@ interface nve1
 !
 router bgp {{ asn }}
  address-family l2vpn evpn
+  {% if role == 'spine' %}
+  retain route-target all
+  {% endif %}
+  !
   {% for peer in bgp_peers %}
   neighbor {{ peer.peer_ip }} activate
   neighbor {{ peer.peer_ip }} send-community extended
+  {% if role == 'spine' %}
+  neighbor {{ peer.peer_ip }} next-hop-unchanged
+  {% endif %}
   {% endfor %}
  exit-address-family
