@@ -1,6 +1,8 @@
 !
 {% if vlans is defined %}
 {% for vlan in vlans %}
+vlan {{ vlan.id }}
+!
 l2vpn evpn instance {{ vlan.id }} vlan {{ vlan.id }}
  rd {{ vlan.rd }}
  route-target export {{ vlan.rt }}
