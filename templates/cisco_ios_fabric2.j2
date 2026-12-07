@@ -14,8 +14,6 @@ router bgp {{ asn }}
  maximum-paths 2
  !
  {% for peer in bgp_peers %}
- neighbor {{ peer.peer_ip }} remote-as {{ peer.remote_as }}
- neighbor {{ peer.peer_ip }} description {{ peer.description }}
  ! Tie BGP to millisecond BGD engine
  neighbor {{ peer.peer_ip }} fall-over bfd
  {% endfor %}
