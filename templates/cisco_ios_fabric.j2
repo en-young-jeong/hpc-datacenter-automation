@@ -13,9 +13,6 @@ interface {{ iface.name }}
 
 !
 router bgp {{ asn }}
- bgp log-neighbor-changes
- no synchronization
- !
  network {{ loopback }} mask 255.255.255.255
  !
  {% for peer in bgp_peers %}
