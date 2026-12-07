@@ -2,6 +2,7 @@
 {% if vlans is defined %}
 {% for vlan in vlans %}
 vlan {{ vlan.id }}
+  member evpn-instance {{ vlan.id }} vni {{ vlan.vni }}
 !
 l2vpn evpn instance {{ vlan.id }} vlan {{ vlan.id }}
  rd {{ vlan.rd }}
