@@ -11,38 +11,22 @@ all:
       asn: 65100
       loopback: "1.1.1.1"
       interfaces:
-        - name: "GigabitEthernet0/1"
-          ip: "10.1.11.1"
-          mask: "255.255.255.0"
-        - name: "GigabitEthernet0/2"
-          ip: "10.1.12.1"
-          mask: "255.255.255.0"
+        - { name: GigabitEthernet0/1, description: to_Leaf1, ip: 10.1.11.1, mask: 255.255.255.0 }
+        - { name: GigabitEthernet0/2, description: to_Leaf2, ip: 10.1.12.1, mask: 255.255.255.0 }
       bgp_peers:
-        - peer_ip: "10.1.11.2"
-          remote_as: 65201
-          description: "to_Leaf-1"
-        - peer_ip: "10.1.12.2"
-          remote_as: 65202
-          description: "to_Leaf-2"
+        - { peer_ip: 10.1.11.2, remote_as: 65201 }
+        - { peer_ip: 10.1.12.2, remote_as: 65202 }
 
     Spine-2:
       mgmt_ip: "192.168.122.12"
       asn: 65100
       loopback: "1.1.1.2"
       interfaces:
-        - name: "GigabitEthernet0/1"
-          ip: "10.1.21.1"
-          mask: "255.255.255.0"
-        - name: "GigabitEthernet0/2"
-          ip: "10.1.22.1"
-          mask: "255.255.255.0"
+        - { name: GigabitEthernet0/1, description: to_Leaf1, ip: 10.1.21.1, mask: 255.255.255.0 }
+        - { name: GigabitEthernet0/2, description: to_Leaf2, ip: 10.1.22.1, mask: 255.255.255.0 }
       bgp_peers:
-        - peer_ip: "10.1.21.2"
-          remote_as: 65201
-          description: "to_Leaf-1"
-        - peer_ip: "10.1.22.2"
-          remote_as: 65202
-          description: "to_Leaf-2"
+        - { peer_ip: 10.1.21.2, remote_as: 65201 }
+        - { peer_ip: 10.1.22.2, remote_as: 65202 }
 
   leafs:
     Leaf-1:
@@ -50,53 +34,26 @@ all:
       asn: 65201
       loopback: "2.2.2.1"
       interfaces:
-        - name: "GigabitEthernet0/1"
-          ip: "10.1.11.2"
-          mask: "255.255.255.0"
-        - name: "GigabitEthernet0/2"
-          ip: "10.1.21.2"
-          mask: "255.255.255.0"
+        - { name: GigabitEthernet0/1, description: to_Spine1, ip: 10.1.11.2, mask: 255.255.255.0 }
+        - { name: GigabitEthernet0/2, description: to_Spine2, ip: 10.1.21.2, mask: 255.255.255.0 }
       bgp_peers:
-        - peer_ip: "10.1.11.1"
-          remote_as: 65100
-          description: "to_Spine-1"
-        - peer_ip: "10.1.21.1"
-          remote_as: 65100
-          description: "to_Spine-2"
+        - { peer_ip: 10.1.11.1, remote_as: 65100 }
+        - { peer_ip: 10.1.21.1, remote_as: 65100 }
       vlans:
-        - id: 10
-          vni: 10010
-          rd: "2.2.2.1:10010"
-          rt: "65100:10010"
-        - id: 20
-          vni: 10020
-          rd: "2.2.2.1:10020"
-          rt: "65100:10020"
+        - { id: 10, vni: 10010, rd: "65201:10", rt: "65100:10010" }
+        - { id: 20, vni: 10020, rd: "65201:20", rt: "65100:10020" }
 
     Leaf-2:
       mgmt_ip: "192.168.122.22"
       asn: 65202
       loopback: "2.2.2.2"
       interfaces:
+        - { name: GigabitEthernet0/1, description: to_Spine1, ip: 10.1.12.2, mask: 255.255.255.0 }
+        - { name: GigabitEthernet0/2, description: to_Spine2, ip: 10.1.22.2, mask: 255.255.255.0 }
         - name: "GigabitEthernet0/1"
-          ip: "10.1.12.2"
-          mask: "255.255.255.0"
-        - name: "GigabitEthernet0/2"
-          ip: "10.1.22.2"
-          mask: "255.255.255.0"
       bgp_peers:
-        - peer_ip: "10.1.12.1"
-          remote_as: 65100
-          description: "to_Spine-1"
-        - peer_ip: "10.1.22.1"
-          remote_as: 65100
-          description: "to_Spine-2"
+        - { peer_ip: 10.1.12.1, remote_as: 65100 }
+        - { peer_ip: 10.1.22.1, remote_as: 65100 }
       vlans:
-        - id: 10
-          vni: 10010
-          rd: "2.2.2.2:10010"
-          rt: "65100:10010"
-        - id: 20
-          vni: 10020
-          rd: "2.2.2.2:10020"
-          rt: "65100:10020"
+        - { id: 10, vni: 10010, rd: "65202:10", rt: "65100:10010" }
+        - { id: 20, vni: 10020, rd: "65202:20", rt: "65100:10020" }
