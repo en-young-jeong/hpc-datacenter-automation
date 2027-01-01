@@ -13,8 +13,8 @@ all:
         - { name: GigabitEthernet0/1, description: to_Leaf1, ip: 10.1.11.1, mask: 255.255.255.0 }
         - { name: GigabitEthernet0/2, description: to_Leaf2, ip: 10.1.12.1, mask: 255.255.255.0 }
       evpn_peers:
-        - { peer_ip: 10.1.11.2, remote_as: 65201 }
-        - { peer_ip: 10.1.12.2, remote_as: 65202 }
+        - { peer_ip: 2.2.2.1, remote_as: 65201 }
+        - { peer_ip: 2.2.2.2, remote_as: 65202 }
 
     Spine-2:
       mgmt_ip: 192.168.122.12
@@ -24,8 +24,8 @@ all:
         - { name: GigabitEthernet0/1, description: to_Leaf1, ip: 10.1.21.1, mask: 255.255.255.0 }
         - { name: GigabitEthernet0/2, description: to_Leaf2, ip: 10.1.22.1, mask: 255.255.255.0 }
       evpn_peers:
-        - { peer_ip: 10.1.21.2, remote_as: 65201 }
-        - { peer_ip: 10.1.22.2, remote_as: 65202 }
+        - { peer_ip: 2.2.2.1, remote_as: 65201 }
+        - { peer_ip: 2.2.2.2, remote_as: 65202 }
 
   leafs:
     Leaf-1:
@@ -36,8 +36,8 @@ all:
         - { name: GigabitEthernet0/1, description: to_Spine1, ip: 10.1.11.2, mask: 255.255.255.0 }
         - { name: GigabitEthernet0/2, description: to_Spine2, ip: 10.1.21.2, mask: 255.255.255.0 }
       evpn_peers:
-        - { peer_ip: 10.1.11.1, remote_as: 65100 }
-        - { peer_ip: 10.1.21.1, remote_as: 65100 }
+        - { peer_ip: 1.1.1.1, remote_as: 65100 }
+        - { peer_ip: 1.1.1.2, remote_as: 65100 }
       vlans:
         - { id: 10, vni: 10010, rd: "2.2.2.1:10", rt: "65100:10010" }
         - { id: 20, vni: 10020, rd: "2.2.2.1:20", rt: "65100:10020" }
@@ -50,8 +50,8 @@ all:
         - { name: GigabitEthernet0/1, description: to_Spine1, ip: 10.1.12.2, mask: 255.255.255.0 }
         - { name: GigabitEthernet0/2, description: to_Spine2, ip: 10.1.22.2, mask: 255.255.255.0 }
       evpn_peers:
-        - { peer_ip: 10.1.12.1, remote_as: 65100 }
-        - { peer_ip: 10.1.22.1, remote_as: 65100 }
+        - { peer_ip: 1.1.1.1, remote_as: 65100 }
+        - { peer_ip: 1.1.1.2, remote_as: 65100 }
       vlans:
         - { id: 10, vni: 10010, rd: "2.2.2.2:10", rt: "65100:10010" }
         - { id: 20, vni: 10020, rd: "2.2.2.2:20", rt: "65100:10020" }
