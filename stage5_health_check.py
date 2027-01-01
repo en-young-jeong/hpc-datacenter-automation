@@ -5,7 +5,7 @@ import os
 from netmiko import ConnectHandler
 
 def load_inventory():
-    with open("inventory2.yaml", "r") as f:
+    with open("inventory_2.yaml", "r") as f:
         return yaml.safe_load(f)
         
 def parse_bgp_summary(bgp_output):
