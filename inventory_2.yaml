@@ -3,7 +3,6 @@ all:
     ansible_user: manager
     ansible_password: young
     ansible_port: 22
-    anycast_mac: 00aa.bbcc.dddd
 
   spines:
     Spine-1:
