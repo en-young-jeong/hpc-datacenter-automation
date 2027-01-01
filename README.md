@@ -8,6 +8,7 @@ This project demonstrates advanced data center network automation using Python w
 * **Concurrent Execution & Logging:** Spawns asynchronous worker threads to interact with multiple infrastructure nodes simultaneously, dramatically accelerating automation speeds while maintaining localized debug logs
 * **HPC Network Resilience:** Pushes multi-path routing parameters (`maximum-paths 'the number of spines'`) for 50:50 ECMP line-rate load-balancing, alongside millisecond link-state recovery via **BGP over BFD** coupling.
 * **Closed-Loop Audit:** Executes post-deployment monitoring scripts to capture IPv4/EVPN BGP tables and automatically isolate down peers.
+* **Vendor** If you use different switch vendor, not Cisco, you can simply modify `cisco_ios_fabric.j2` `cisco_ios_fabric_2.j2`
 ```text
 [ 1. Deploy Config ] ───▶ [ 2. Run Telemetry Check ]
           ▲                                │
@@ -32,7 +33,7 @@ The automation is sequentially modularized into 5 discrete operational phases:
 
 ### [Stage 3] BFD Acceleration and 50:50 ECMP verification
 * `stage3_hpc_optimize.py`
-`templates/cisco_ios_fabric2.j2`
+`templates/cisco_ios_fabric_2.j2`
 `inventory.yaml`
 * Pushes ultra-fast sub-second link failure detection to physical links.
 * Immediately executes a validation engine using regular expressions (`re`) to parse Leaf routing tables and ensure equal-cost paths are actively load-balancing packets across all Spines.
@@ -45,7 +46,7 @@ The automation is sequentially modularized into 5 discrete operational phases:
 * Binds Layer 2 broadcast domains (VLAN 10, VLAN 20) to VXLAN (VNI 10100, VNI 10200)
 
 ### [Stage 5] Control-plane Integrity Checks
-* `scripts/stage5_health_check.py`
+* `stage5_health_check.py`
 `inventory2.yaml`
 * Extracts live telemetry tables from `IPv4` and `L2VPN EVPN` BGP routing engines from all devices concurrently.
 * Parses line-by-line device metrics into Python arrays to detect, isolate, and log non-established peering states.
