@@ -8,7 +8,7 @@ This project demonstrates advanced data center network automation using Python w
 * **Concurrent Execution & Logging:** Spawns asynchronous worker threads to interact with multiple infrastructure nodes simultaneously, dramatically accelerating automation speeds while maintaining localized debug logs
 * **HPC Network Resilience:** Pushes multi-path routing parameters (`maximum-paths 'the number of spines'`) for 50:50 ECMP line-rate load-balancing, alongside millisecond link-state recovery via **BGP over BFD** coupling.
 * **Closed-Loop Audit:** Executes post-deployment monitoring scripts to capture IPv4/EVPN BGP tables and automatically isolate down peers.
-* **Vendor-Agnostic Design** Easily adapt to non-Cisco switch models by modifying only the Jinja2 templates, keeping the core logic unchanged.
+* **Vendor-Agnostic Design:** Easily adapt to non-Cisco switch models by modifying only the Jinja2 templates, keeping the core logic unchanged.
 ```text
 [ 1. Deploy Config ] ───▶ [ 2. Run Telemetry Check ]
           ▲                                │
