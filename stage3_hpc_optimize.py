@@ -8,7 +8,7 @@ import re
 logging.basicConfig(filename='stage3.log',level=logging.DEBUG, filemode='w')
 
 def load_inventory():
-    with open("inventory.yaml","r") as f:
+    with open("underlay.yaml","r") as f:
         return yaml.safe_load(f)
 
 def load_template():
