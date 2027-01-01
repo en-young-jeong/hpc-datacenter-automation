@@ -41,13 +41,13 @@ The automation is sequentially modularized into 5 discrete operational phases:
 ### [Stage 4] Multi-Tenant VXLAN EVPN Overlay Deployment
 * `stage4_overlay.py`
 `vxlan_evpn_template.j2`
-`inventory2.yaml`
+`inventory_2.yaml`
 * Uses standard CLI input to dynamically distribute software-defined infrastructure parameters across the Leaf layer
 * Binds Layer 2 broadcast domains (VLAN 10, VLAN 20) to VXLAN (VNI 10100, VNI 10200)
 
 ### [Stage 5] Control-plane Integrity Checks
 * `stage5_health_check.py`
-`inventory2.yaml`
+`inventory_2.yaml`
 * Extracts live telemetry tables from `IPv4` and `L2VPN EVPN` BGP routing engines from all devices concurrently.
 * Parses line-by-line device metrics into Python arrays to detect, isolate, and log non-established peering states.
 
@@ -90,7 +90,7 @@ The automation is sequentially modularized into 5 discrete operational phases:
    pip3 install yaml
    pip3 install jinja2
    ```
-3. Update `inventory.yaml` `inventory2.yaml` with your device access credentials and interface allocation arrays.
+3. Update `inventory.yaml` `inventory_2.yaml` with your device access credentials and interface allocation arrays.
 4. Run scripts sequentially:
 ---
 ## Example Outputs
