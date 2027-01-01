@@ -8,7 +8,7 @@ import logging
 logging.basicConfig(filename='stage2.log',level=logging.DEBUG, filemode='w')
 logging.getLogger('netmiko')
 
-def load_inventory(config_path="inventory.yaml"):
+def load_inventory(config_path="underlay.yaml"):
     with open(config_path,"r") as f:
         return yaml.safe_load(f)
 
