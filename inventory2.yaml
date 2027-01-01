@@ -50,7 +50,6 @@ all:
       interfaces:
         - { name: GigabitEthernet0/1, description: to_Spine1, ip: 10.1.12.2, mask: 255.255.255.0 }
         - { name: GigabitEthernet0/2, description: to_Spine2, ip: 10.1.22.2, mask: 255.255.255.0 }
-        - name: "GigabitEthernet0/1"
       bgp_peers:
         - { peer_ip: 10.1.12.1, remote_as: 65100 }
         - { peer_ip: 10.1.22.1, remote_as: 65100 }
