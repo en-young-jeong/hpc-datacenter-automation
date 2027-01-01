@@ -31,7 +31,6 @@ def configure_device(hostname, device_info, global_vars, banner_content):
                 "secret": global_vars["ansible_password"],
     }
 
-	
     try:
         net_connect = ConnectHandler(**cisco_device)
         net_connect.enable()
