@@ -12,7 +12,7 @@ def load_inventory(config_path="underlay.yaml"):
     with open(config_path, "r") as f:
             return yaml.safe_load(f)
                 #parse YAML strings into standard Python data types. Highly recommended for safety.
-                #opposite functions is 'yaml.dump'
+                #the opposite function is 'yaml.dump'
 
 def load_banner(banner_path="banner_motd.txt"):
     with open(banner_path, "r") as f:
