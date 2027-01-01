@@ -8,7 +8,7 @@ import logging
 logging.basicConfig(filename='stage1.log',level=logging.DEBUG, filemode='w')
 logging.getLogger('netmiko')
 
-def load_inventory(config_path="inventory.yaml"):
+def load_inventory(config_path="underlay.yaml"):
     with open(config_path, "r") as f:
             return yaml.safe_load(f)
                 #parse YAML strings into standard Python data types. Highly recommended for safety.
