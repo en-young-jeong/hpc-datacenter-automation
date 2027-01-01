@@ -6,7 +6,7 @@ This project demonstrates advanced data center network automation using Python w
 * **Decoupled Architecture:** Use a Single Source of Truth (`inventory.yaml`) to separate multi-tenant parameters and topology maps from Python deployment logic.
 * **Idempotent Operations:** Declarative validation checks before modifying SSH security vectors and device banners to prevent redundant deployment state errors.
 * **Concurrent Execution & Logging:** Spawns asynchronous worker threads to interact with multiple infrastructure nodes simultaneously, dramatically accelerating automation speeds while maintaining localized debug logs
-* **HPC Network Resilience:** Pushes multi-path routing parameters (`maximum-paths 2`) for 50:50 ECMP line-rate load-balancing, alongside millisecond link-state recovery via **BGP over BFD** coupling.
+* **HPC Network Resilience:** Pushes multi-path routing parameters (`maximum-paths 'the number of spines'`) for 50:50 ECMP line-rate load-balancing, alongside millisecond link-state recovery via **BGP over BFD** coupling.
 * **Closed-Loop Audit:** Executes post-deployment monitoring scripts to capture IPv4/EVPN BGP tables and automatically isolate down peers.
 ```text
 [ 1. Deploy Config ] ───▶ [ 2. Run Telemetry Check ]
